@@ -1,0 +1,25 @@
+frontend:
+  image: "scn-frontend:v8"
+  replicas: 1
+  port: 80
+
+backend:
+  image: "scn-backend:v2"
+  replicas: 1
+  port: 5000
+
+mysql:
+  image: "mysql:8"
+  rootPassword: "rootpass"
+  dbName: "notesdb"
+  dbUser: "notes"
+  dbPassword: "notespass"
+  storage: "1Gi"
+
+ingress:
+  enabled: true
+  hostname: securecloudnotes.local
+
+autoscaling:
+  enabled: false
+

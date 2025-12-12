@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8
+    container_name: scn-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: notesdb
+      MYSQL_USER: notes
+      MYSQL_PASSWORD: notespass
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - scn-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: scn-backend:latest   # <--- you built this
+    container_name: scn-backend
+    restart: always
+    environment:
+      SECRET_KEY: Sunny@0674
+      JWT_SECRET_KEY: Sunny@0674
+      DATABASE_URL: mysql+pymysql://notes:notespass@mysql:3306/notesdb
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+    networks:
+      - scn-net
+
+  frontend:
+    image: scn-frontend:latest   # <--- you built this
+    container_name: scn-frontend
+    restart: always
+    ports:
+      - "3000:80"   # frontend on localhost:3000
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000
+    depends_on:
+      - backend
+    networks:
+      - scn-net
+
+volumes:
+  mysql_data:
+
+networks:
+  scn-net:

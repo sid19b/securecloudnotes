@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+data:
+  SECRET_KEY: "Sunny@0674"
+  JWT_SECRET_KEY: "Sunny@0674"
+  DATABASE_URL: "mysql+pymysql://notes:notespass@mysql:3306/notesdb"
