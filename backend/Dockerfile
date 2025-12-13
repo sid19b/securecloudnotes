@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
-
+#Used for checking mysql container/db is whether up or not
 COPY wait-for-mysql.sh wait-for-mysql.sh
 
 COPY . .
